@@ -17,6 +17,7 @@ O site está em <https://luandrte.github.io/vaar/>. São páginas simples (HTML 
 | [`aviso/`](aviso/index.html) | Aviso de gravação (**rascunho**, até a revisão jurídica) | `/vaar/aviso/` |
 | [`privacidade/`](privacidade/index.html) | Política de privacidade (**rascunho**); é o endereço que vai na Meta | `/vaar/privacidade/` |
 | [`exclusao/`](exclusao/index.html) | Como apagar os dados; é o outro endereço que vai na Meta | `/vaar/exclusao/` |
+| [`proposta/`](proposta/index.html) | Proposta do piloto para quem administra arenas: uma folha A4, para imprimir ou salvar em PDF. **Sem link no menu** e fora dos buscadores, mas pública para quem tem o endereço | `/vaar/proposta/` |
 | `assets/` | Cores, fontes e peças do sistema de design (cópia de `docs/design/sistema/` do `vaar-sistema`) e o `site.css` | — |
 | [`scripts/verificar_design.mjs`](scripts/verificar_design.mjs) | O verificador de design, que roda em todo PR | — |
 | [`docs/palavras-proibidas.md`](docs/palavras-proibidas.md) | As palavras que o site não usa (cópia do `voz.md`) | — |

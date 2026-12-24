@@ -1,0 +1,25 @@
+/*
+  proposta.css — só a página /proposta/ (uma folha A4 para imprimir ou salvar em PDF).
+  Mesma regra do site: só var(--token) de tokens.css.
+*/
+.proposta .titulo-secao { margin-top: var(--espaco-5); }
+.proposta .cartao { margin-top: var(--espaco-5); }
+.proposta .cartao .titulo-secao { margin-top: 0; }
+.proposta h3 { margin-top: var(--espaco-3); font-size: var(--letra-corpo); }
+.proposta .colunas-2, .proposta .colunas-3 { display: grid; column-gap: var(--espaco-5); }
+/* cabem lado a lado na tela larga e no papel; no celular, uma embaixo da outra */
+.proposta .colunas-2 { grid-template-columns: repeat(auto-fit, minmax(calc(var(--largura-maxima) * 0.6), 1fr)); }
+.proposta .colunas-3 { grid-template-columns: repeat(auto-fit, minmax(calc(var(--largura-maxima) * 0.45), 1fr)); }
+.proposta ul.colunas-2 { row-gap: var(--espaco-2); column-gap: var(--espaco-6); }
+.proposta ul.colunas-2 li + li { margin-top: 0; }
+
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: var(--cor-superficie); }
+  .pagina.site.proposta { max-width: none; padding: var(--espaco-5) var(--espaco-6); font-size: var(--letra-pequena); }
+  .proposta .titulo-secao, .proposta .cartao { margin-top: var(--espaco-4); }
+  .site.proposta p, .site.proposta .texto, .site.proposta .passos { margin-top: var(--espaco-2); }
+  .proposta .ligacao { min-height: 0; }
+  .proposta .cartao { break-inside: avoid; }
+  .proposta .numero { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
