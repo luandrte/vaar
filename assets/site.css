@@ -1,0 +1,36 @@
+/*
+  site.css — o que só o site público usa (luandrte/vaar). Mesma regra do sistema de design:
+  só var(--token) de tokens.css; nada de cor, px ou tempo escrito direto.
+*/
+.pagina.site { max-width: calc(var(--largura-maxima) * 1.6); }
+.site p { margin-top: var(--espaco-3); }
+.site .bloco-grande { margin-top: var(--espaco-6); margin-bottom: var(--espaco-2); }
+.site ul.texto, .site ol.texto { margin-top: var(--espaco-3); padding-left: var(--espaco-5); }
+.site ul.texto li + li, .site ol.texto li + li { margin-top: var(--espaco-2); }
+.site .cartao p:first-of-type { margin-top: var(--espaco-2); }
+.site .item { padding-top: var(--espaco-3); padding-bottom: var(--espaco-3); }
+
+/* passos numerados (1, 2, 3) */
+.passos { list-style: none; display: grid; gap: var(--espaco-4); margin-top: var(--espaco-3); }
+.passos li { display: flex; gap: var(--espaco-3); align-items: flex-start; }
+.passos .numero {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: var(--alvo-minimo); height: var(--alvo-minimo); border-radius: var(--canto);
+  background: var(--cor-sinal); color: var(--cor-sobre-sinal);
+  font-family: var(--fonte-titulo); font-weight: var(--peso-forte); font-size: var(--letra-numero);
+}
+
+/* lista de prazos (o quê / quanto tempo) */
+.prazos { background: var(--cor-superficie); border: var(--borda-fina) solid var(--cor-borda); border-radius: var(--canto); padding: var(--espaco-1) var(--espaco-4); }
+.prazos dt { font-weight: var(--peso-forte); padding-top: var(--espaco-3); border-top: var(--borda-fina) solid var(--cor-borda); }
+.prazos dt:first-child { border-top: 0; }
+.prazos dd { padding-bottom: var(--espaco-3); color: var(--cor-texto-suave); }
+
+/* lugar do vídeo de demonstração */
+.demo {
+  display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9;
+  background: var(--cor-superficie); border: var(--borda-grossa) dashed var(--cor-borda-forte); border-radius: var(--canto);
+  color: var(--cor-texto); font-weight: var(--peso-medio); overflow: hidden;
+}
+.demo video { width: 100%; height: 100%; }
+.rodape .item[aria-current="page"] { font-weight: var(--peso-forte); }
