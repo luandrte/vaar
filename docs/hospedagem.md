@@ -9,7 +9,7 @@
 
 | O quê | Onde fica | Quando |
 | --- | --- | --- |
-| Página de apresentação do VAAR (sem login, sem venda) | GitHub Pages, a partir deste repositório | quando a página existir |
+| Página de apresentação do VAAR (sem login, sem venda), com aviso de gravação, privacidade e exclusão (DEC-040) | GitHub Pages, a partir deste repositório (`main`, pasta raiz) | no ar depois do Merge do par de PRs do site (conferir a fonte em Settings → Pages) |
 | Site do jogador (conta, clipes, compra) | Dokploy, na VPS da Hostinger | Fase 3 |
 | Painel da quadra | Dokploy, na VPS da Hostinger | Fase 3 |
 | Área do administrador | Dokploy, na VPS da Hostinger | Fase 3 |

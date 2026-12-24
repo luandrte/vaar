@@ -1,0 +1,229 @@
+/*
+  componentes.css — os componentes do VAAR (direção Placar, DEC-030).
+  Regra: aqui só se usa var(--token) de tokens.css. Nada de cor, px ou tempo escrito direto.
+  Estados: normal, tocado (:active ou .tocado), desabilitado ([disabled] ou [aria-disabled="true"]),
+  carregando ([aria-busy="true"]), erro (.com-erro) e vazio (.vazio).
+*/
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-texto);
+  font-size: var(--letra-corpo);
+  line-height: var(--entrelinha);
+}
+a, button, input { font: inherit; color: inherit; }
+img, svg { display: block; max-width: 100%; }
+.pagina { max-width: var(--largura-maxima); margin: 0 auto; padding: var(--espaco-4) var(--espaco-4) var(--espaco-6); }
+.oculto { position: absolute; width: var(--borda-fina); height: var(--borda-fina); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: var(--contorno-foco) solid var(--cor-foco); outline-offset: var(--borda-grossa); }
+.titulo-placar {
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-forte);
+  font-size: var(--letra-placar);
+  line-height: var(--entrelinha-justa);
+  text-transform: uppercase;
+  letter-spacing: var(--espacamento-letras);
+}
+.titulo-secao {
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-forte);
+  font-size: var(--letra-titulo);
+  text-transform: uppercase;
+  letter-spacing: var(--espacamento-letras);
+}
+.texto-suave { color: var(--cor-texto-suave); font-size: var(--letra-pequena); }
+.icone { width: var(--icone); height: var(--icone); flex: none; }
+
+/* ---------- carregando: o círculo que gira ---------- */
+.giro { width: var(--icone); height: var(--icone); flex: none; animation: girar var(--tempo-giro) linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .giro { animation: none; } }
+
+/* ---------- botão (principal e secundário) ---------- */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--espaco-2);
+  width: 100%; min-height: var(--alvo-minimo); padding: 0 var(--espaco-4);
+  border-radius: var(--canto); border: var(--borda-grossa) solid transparent;
+  font-weight: var(--peso-forte); text-decoration: none; cursor: pointer;
+  transition: background-color var(--tempo-rapido) ease, transform var(--tempo-rapido) ease;
+}
+.botao-principal {
+  background: var(--cor-principal); color: var(--cor-sobre-principal);
+  font-family: var(--fonte-titulo); font-size: var(--letra-botao);
+  text-transform: uppercase; letter-spacing: var(--espacamento-letras);
+}
+.botao-principal:active, .botao-principal.tocado { background: var(--cor-principal-tocada); transform: translateY(var(--borda-fina)); }
+.botao-secundario { background: transparent; color: var(--cor-texto); border-color: var(--cor-borda-forte); }
+.botao-secundario:active, .botao-secundario.tocado { background: var(--cor-superficie-tocada); }
+.botao[disabled], .botao[aria-disabled="true"] {
+  background: var(--cor-desabilitado-fundo); color: var(--cor-desabilitado-texto);
+  border-color: var(--cor-borda); border-style: dashed; cursor: not-allowed; transform: none;
+}
+.botao[aria-busy="true"] { cursor: progress; }
+.ajuda-erro { display: flex; gap: var(--espaco-2); align-items: flex-start; color: var(--cor-erro); font-size: var(--letra-pequena); font-weight: var(--peso-medio); margin-top: var(--espaco-2); }
+.ajuda { color: var(--cor-texto-suave); font-size: var(--letra-pequena); margin-top: var(--espaco-2); }
+
+/* ---------- alternador: escolha entre opções (ex.: Horizontal / Vertical) ----------
+   A opção escolhida NÃO é preenchida: tem borda grossa, marca de "escolhido" e letra forte.
+   Assim ela não parece um segundo botão principal. */
+.alternador { display: flex; gap: var(--espaco-2); border: 0; }
+.alternador legend { font-size: var(--letra-pequena); color: var(--cor-texto-suave); margin-bottom: var(--espaco-2); }
+.alternador-opcoes { display: flex; gap: var(--espaco-2); width: 100%; }
+.opcao {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--espaco-2);
+  min-height: var(--alvo-minimo); padding: 0 var(--espaco-3);
+  background: transparent; color: var(--cor-texto-suave);
+  border: var(--borda-fina) solid var(--cor-borda); border-radius: var(--canto);
+  font-weight: var(--peso-normal); cursor: pointer;
+}
+.opcao .marca-escolhida { display: none; }
+.opcao[aria-pressed="true"] {
+  background: var(--cor-superficie); color: var(--cor-texto);
+  border: var(--borda-grossa) solid var(--cor-borda-forte); font-weight: var(--peso-forte);
+}
+.opcao[aria-pressed="true"] .marca-escolhida { display: block; }
+.opcao:active, .opcao.tocado { background: var(--cor-superficie-tocada); }
+.opcao[disabled] { background: var(--cor-desabilitado-fundo); color: var(--cor-desabilitado-texto); border-style: dashed; cursor: not-allowed; }
+
+/* ---------- cartão de número ---------- */
+.numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-2); }
+.cartao-numero {
+  display: flex; flex-direction: column; justify-content: center; min-height: var(--alvo-minimo);
+  background: var(--cor-superficie); border: var(--borda-fina) solid var(--cor-borda);
+  border-radius: var(--canto); padding: var(--espaco-2) var(--espaco-3); text-align: center; text-decoration: none;
+}
+a.cartao-numero:active, .cartao-numero.tocado { background: var(--cor-superficie-tocada); }
+.cartao-numero .valor {
+  font-family: var(--fonte-titulo); font-weight: var(--peso-forte); font-size: var(--letra-numero);
+  line-height: var(--entrelinha-justa); text-transform: uppercase; font-variant-numeric: tabular-nums;
+}
+.cartao-numero .rotulo { font-size: var(--letra-pequena); color: var(--cor-texto-suave); }
+.cartao-numero[aria-disabled="true"] { background: var(--cor-desabilitado-fundo); border-style: dashed; }
+.cartao-numero[aria-busy="true"] .valor { background: var(--cor-esqueleto); border-radius: var(--canto); color: var(--cor-texto); }
+.cartao-numero.com-erro { border-color: var(--cor-erro); }
+.cartao-numero.com-erro .valor { color: var(--cor-erro); }
+
+/* ---------- aviso ---------- */
+.aviso {
+  display: flex; gap: var(--espaco-3); align-items: center; justify-content: space-between;
+  padding: var(--espaco-3) var(--espaco-4); border-radius: var(--canto);
+  border-left: var(--barra-lateral) solid var(--cor-sinal);
+  background: var(--cor-info-fundo); color: var(--cor-texto); font-weight: var(--peso-medio);
+}
+.aviso .acao {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--alvo-minimo); min-width: var(--alvo-minimo); padding: 0 var(--espaco-2);
+  color: inherit; text-decoration: underline; background: transparent; border: 0; font-weight: var(--peso-forte); cursor: pointer;
+}
+.aviso .acao:active, .aviso .acao.tocado { background: var(--cor-superficie-tocada); }
+.aviso .acao[aria-disabled="true"] { text-decoration: none; cursor: not-allowed; }
+.aviso.com-erro { background: var(--cor-erro-fundo); color: var(--cor-erro); border-left-color: var(--cor-erro); }
+.aviso.ok { background: var(--cor-ok-fundo); color: var(--cor-ok); border-left-color: var(--cor-ok); }
+.aviso.vazio { background: var(--cor-superficie); color: var(--cor-texto-suave); border-left-color: var(--cor-borda); font-weight: var(--peso-normal); }
+
+/* ---------- campo de texto ---------- */
+.campo { display: flex; flex-direction: column; gap: var(--espaco-1); }
+.campo label { font-weight: var(--peso-medio); font-size: var(--letra-pequena); }
+.campo input {
+  min-height: var(--alvo-minimo); padding: 0 var(--espaco-3);
+  background: var(--cor-superficie); color: var(--cor-texto);
+  border: var(--borda-grossa) solid var(--cor-borda); border-radius: var(--canto);
+  font-size: var(--letra-corpo);
+}
+.campo input::placeholder { color: var(--cor-texto-suave); opacity: 1; }
+.campo input:focus, .campo input.tocado { border-color: var(--cor-borda-forte); outline: var(--contorno-foco) solid var(--cor-foco); outline-offset: var(--borda-fina); }
+.campo input[disabled] { background: var(--cor-desabilitado-fundo); color: var(--cor-desabilitado-texto); border-style: dashed; cursor: not-allowed; }
+.campo.com-erro input { border-color: var(--cor-erro); }
+.campo .linha-campo { display: flex; gap: var(--espaco-2); align-items: center; }
+.campo .linha-campo input { flex: 1; min-width: 0; }
+
+/* ---------- item de lista ---------- */
+.lista { list-style: none; background: var(--cor-superficie); border: var(--borda-fina) solid var(--cor-borda); border-radius: var(--canto); }
+/* O item quebra a linha inteira, nunca o status: se faltar espaço, a situação (ponto + texto) desce junta
+   para a linha de baixo, alinhada à direita. */
+.item {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-1) var(--espaco-3);
+  min-height: var(--alvo-minimo); padding: var(--espaco-2) var(--espaco-4);
+  border-top: var(--borda-fina) solid var(--cor-borda); text-decoration: none; color: inherit;
+}
+.lista > li:first-child .item, .lista > .item:first-child { border-top: 0; }
+a.item:active, .item.tocado { background: var(--cor-superficie-tocada); }
+.item[aria-disabled="true"] { background: var(--cor-desabilitado-fundo); color: var(--cor-desabilitado-texto); }
+.item > span:first-child { flex: 1 1 auto; min-width: 0; }
+.item .situacao { display: inline-flex; flex: none; align-items: center; gap: var(--espaco-2); margin-left: auto; white-space: nowrap; font-weight: var(--peso-medio); }
+.item.vazio { justify-content: center; color: var(--cor-texto-suave); }
+.ponto { width: var(--ponto); height: var(--ponto); border-radius: var(--canto-redondo); border: var(--borda-grossa) solid currentColor; flex: none; }
+.situacao.ok { color: var(--cor-ok); }
+.situacao.ok .ponto { background: currentColor; }
+.situacao.erro { color: var(--cor-erro); }
+.situacao.pausa { color: var(--cor-pausa); }
+.situacao.pausa .ponto { border-radius: 0; }
+
+/* ---------- barra de cima ---------- */
+.barra-topo {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3);
+  min-height: var(--alvo-minimo); margin-bottom: var(--espaco-4);
+}
+.barra-topo .marca {
+  font-family: var(--fonte-titulo); font-weight: var(--peso-forte); font-size: var(--letra-titulo);
+  text-transform: uppercase; letter-spacing: var(--espacamento-letras); text-decoration: none;
+  display: inline-flex; align-items: center; min-height: var(--alvo-minimo); min-width: var(--alvo-minimo);
+}
+.barra-topo .contexto { color: var(--cor-texto-suave); font-size: var(--letra-pequena); text-align: right; }
+.barra-topo .voltar {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: var(--alvo-minimo); min-height: var(--alvo-minimo);
+  background: transparent; border: var(--borda-fina) solid var(--cor-borda); border-radius: var(--canto); cursor: pointer;
+}
+.barra-topo .voltar:active, .barra-topo .voltar.tocado { background: var(--cor-superficie-tocada); }
+.barra-topo .voltar[disabled] { background: var(--cor-desabilitado-fundo); color: var(--cor-desabilitado-texto); border-style: dashed; cursor: not-allowed; }
+.barra-topo.com-erro .contexto { color: var(--cor-erro); font-weight: var(--peso-medio); }
+
+/* ---------- peças das telas ---------- */
+.video { position: relative; border-radius: var(--canto); overflow: hidden; background: var(--cor-ilustra-areia); aspect-ratio: 16 / 9; }
+.video svg { width: 100%; height: 100%; }
+.selo {
+  position: absolute; left: var(--espaco-3); top: var(--espaco-3);
+  background: var(--cor-veu); color: var(--cor-sobre-veu); font-size: var(--letra-mini); font-weight: var(--peso-forte);
+  padding: var(--espaco-1) var(--espaco-2); border-radius: var(--canto);
+}
+.duracao {
+  position: absolute; right: var(--espaco-3); bottom: var(--espaco-3);
+  background: var(--cor-veu); color: var(--cor-sobre-veu); font-size: var(--letra-pequena);
+  padding: var(--espaco-1) var(--espaco-2); border-radius: var(--canto); font-variant-numeric: tabular-nums;
+}
+.assistir {
+  position: absolute; inset: 0; margin: auto; width: calc(var(--alvo-minimo) + var(--espaco-4)); height: calc(var(--alvo-minimo) + var(--espaco-4));
+  display: flex; align-items: center; justify-content: center;
+  background: var(--cor-veu); color: var(--cor-sobre-veu); border: 0; border-radius: var(--canto-redondo); cursor: pointer;
+}
+.chamada { display: inline-block; background: var(--cor-sinal); color: var(--cor-sobre-sinal); padding: 0 var(--espaco-2); }
+.bloco { margin-top: var(--espaco-4); }
+.cartao {
+  background: var(--cor-superficie); border: var(--borda-fina) solid var(--cor-borda);
+  border-left: var(--barra-lateral) solid var(--cor-principal); border-radius: var(--canto);
+  padding: var(--espaco-4); margin-top: var(--espaco-4);
+}
+.navegacao { display: flex; justify-content: space-around; border-top: var(--borda-fina) solid var(--cor-borda); margin-top: var(--espaco-5); }
+.navegacao a {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: var(--alvo-minimo);
+  color: var(--cor-texto-suave); font-size: var(--letra-pequena); font-weight: var(--peso-medio); text-decoration: none;
+}
+.navegacao a[aria-current="page"] { color: var(--cor-texto); text-decoration: underline; text-underline-offset: var(--espaco-1); }
+.ligacao {
+  display: inline-flex; align-items: center; min-height: var(--alvo-minimo);
+  color: var(--cor-texto); text-decoration: underline; font-size: var(--letra-pequena);
+}
+
+/* ---------- catálogo de componentes ---------- */
+.catalogo { max-width: calc(var(--largura-maxima) * 2 + var(--espaco-6)); }
+.catalogo h2 { margin-top: var(--espaco-6); }
+.estados { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--largura-maxima)), 1fr)); gap: var(--espaco-4); margin-top: var(--espaco-3); }
+.amostra {
+  background: var(--cor-fundo); border: var(--borda-fina) dashed var(--cor-borda);
+  border-radius: var(--canto); padding: var(--espaco-4); min-width: 0;
+}
+.amostra figcaption { font-size: var(--letra-mini); font-weight: var(--peso-forte); text-transform: uppercase; color: var(--cor-texto-suave); margin-bottom: var(--espaco-2); letter-spacing: var(--espacamento-letras); }

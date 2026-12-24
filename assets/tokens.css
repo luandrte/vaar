@@ -1,0 +1,149 @@
+/*
+  tokens.css — a ÚNICA fonte de valores visuais do VAAR (direção Placar, DEC-030).
+
+  Em linguagem simples: aqui ficam todas as cores (claro e escuro), fontes, tamanhos, espaços, cantos e tempos.
+  Nenhum outro arquivo do sistema de design pode escrever uma cor, um tamanho em px ou um tempo direto:
+  ele usa var(--nome-do-token). O verificador (scripts/verificar_design.mjs) bloqueia quem fizer diferente.
+*/
+
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-display: swap; src: url(fontes/barlow-condensed-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-display: swap; src: url(fontes/barlow-condensed-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400; font-display: swap; src: url(fontes/inter-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; font-display: swap; src: url(fontes/inter-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 700; font-display: swap; src: url(fontes/inter-latin-700-normal.woff2) format('woff2'); }
+
+:root {
+  /* ---------- cores: tema claro ---------- */
+  --cor-fundo: #F4F5F2;
+  --cor-superficie: #FFFFFF;
+  --cor-superficie-tocada: #E4E8E3;
+  --cor-texto: #0B0F0C;
+  --cor-texto-suave: #3E4A42;
+  --cor-borda: #C9CFC9;
+  --cor-borda-forte: #0B0F0C;
+  --cor-principal: #0F5E33;
+  --cor-principal-tocada: #0A4425;
+  --cor-sobre-principal: #FFFFFF;
+  --cor-sinal: #FFD23F;
+  --cor-sobre-sinal: #0B0F0C;
+  --cor-desabilitado-fundo: #E3E6E2;
+  --cor-desabilitado-texto: #3E4A42;
+  --cor-foco: #1D4ED8;
+  --cor-ok: #0F5E33;
+  --cor-ok-fundo: #E6F2EA;
+  --cor-erro: #9A1B1B;
+  --cor-erro-fundo: #FBE9E9;
+  --cor-pausa: #5B4A00;
+  --cor-info-fundo: #FFF4CC;
+  --cor-esqueleto: #E4E8E3;
+  --cor-veu: rgba(0, 0, 0, 0.72);
+  --cor-sobre-veu: #FFFFFF;
+  /* ilustração de quadra usada no lugar do vídeo nos protótipos */
+  --cor-ilustra-areia: #C9A66B;
+  --cor-ilustra-linha: #FFFFFF;
+  --cor-ilustra-rede: #2A211B;
+  --cor-ilustra-bola: #E8F55A;
+  --cor-ilustra-jogador-1: #0E4A5C;
+  --cor-ilustra-jogador-2: #9A3F1C;
+
+  /* ---------- fontes ---------- */
+  --fonte-titulo: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --fonte-texto: 'Inter', system-ui, sans-serif;
+  --peso-normal: 400;
+  --peso-medio: 600;
+  --peso-forte: 700;
+
+  /* ---------- tamanhos de letra (nenhum abaixo de 12 px) ---------- */
+  --letra-mini: 12px;
+  --letra-pequena: 14px;
+  --letra-corpo: 16px;
+  --letra-media: 18px;
+  --letra-botao: 20px;
+  --letra-titulo: 24px;
+  --letra-numero: 32px;
+  --letra-placar: 40px;
+  --entrelinha: 1.45;
+  --entrelinha-justa: 1.05;
+  --espacamento-letras: 0.03em;
+
+  /* ---------- espaços ---------- */
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 24px;
+  --espaco-6: 32px;
+
+  /* ---------- medidas ---------- */
+  --alvo-minimo: 48px;            /* alvo de toque (o limite é 44 px; usamos 48) */
+  --borda-fina: 1px;
+  --borda-grossa: 2px;
+  --barra-lateral: 6px;
+  --icone: 20px;
+  --ponto: 12px;
+  --largura-maxima: 430px;
+  --contorno-foco: 3px;
+
+  /* ---------- cantos ---------- */
+  --canto: 4px;
+  --canto-redondo: 999px;
+
+  /* ---------- tempos ---------- */
+  --tempo-rapido: 120ms;
+  --tempo-medio: 200ms;
+  --tempo-giro: 900ms;
+}
+
+/* ---------- cores: tema escuro (segue o celular, a não ser que a página force o claro) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cor-fundo: #07090A;
+    --cor-superficie: #121815;
+    --cor-superficie-tocada: #1F2925;
+    --cor-texto: #F4F7F2;
+    --cor-texto-suave: #B7C2BA;
+    --cor-borda: #2B3530;
+    --cor-borda-forte: #F4F7F2;
+    --cor-principal: #FFD23F;
+    --cor-principal-tocada: #E6B91F;
+    --cor-sobre-principal: #07090A;
+    --cor-sinal: #FFD23F;
+    --cor-sobre-sinal: #07090A;
+    --cor-desabilitado-fundo: #1E2622;
+    --cor-desabilitado-texto: #B7C2BA;
+    --cor-foco: #8AB4FF;
+    --cor-ok: #5FD68E;
+    --cor-ok-fundo: #10241A;
+    --cor-erro: #FF8A80;
+    --cor-erro-fundo: #2A1414;
+    --cor-pausa: #FFD23F;
+    --cor-info-fundo: #2A2410;
+    --cor-esqueleto: #1F2925;
+  }
+}
+
+/* ---------- tema escuro forçado ---------- */
+:root[data-theme="dark"] {
+  --cor-fundo: #07090A;
+  --cor-superficie: #121815;
+  --cor-superficie-tocada: #1F2925;
+  --cor-texto: #F4F7F2;
+  --cor-texto-suave: #B7C2BA;
+  --cor-borda: #2B3530;
+  --cor-borda-forte: #F4F7F2;
+  --cor-principal: #FFD23F;
+  --cor-principal-tocada: #E6B91F;
+  --cor-sobre-principal: #07090A;
+  --cor-sinal: #FFD23F;
+  --cor-sobre-sinal: #07090A;
+  --cor-desabilitado-fundo: #1E2622;
+  --cor-desabilitado-texto: #B7C2BA;
+  --cor-foco: #8AB4FF;
+  --cor-ok: #5FD68E;
+  --cor-ok-fundo: #10241A;
+  --cor-erro: #FF8A80;
+  --cor-erro-fundo: #2A1414;
+  --cor-pausa: #FFD23F;
+  --cor-info-fundo: #2A2410;
+  --cor-esqueleto: #1F2925;
+}
