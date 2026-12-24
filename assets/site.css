@@ -34,3 +34,36 @@
 }
 .demo video { width: 100%; height: 100%; }
 .rodape .item[aria-current="page"] { font-weight: var(--peso-forte); }
+
+/* selo do piloto, perto do botão principal */
+.piloto { font-weight: var(--peso-forte); font-size: var(--letra-media); }
+
+/* ilustração da conversa no WhatsApp */
+.conversa {
+  display: flex; flex-direction: column; gap: var(--espaco-2);
+  background: var(--cor-fundo); border: var(--borda-fina) dashed var(--cor-borda-forte); border-radius: var(--canto);
+  padding: var(--espaco-3);
+}
+.conversa figcaption { margin-bottom: var(--espaco-1); }
+.balao {
+  max-width: 85%; margin: 0; padding: var(--espaco-2) var(--espaco-3);
+  background: var(--cor-superficie); border: var(--borda-fina) solid var(--cor-borda); border-radius: var(--canto);
+  font-size: var(--letra-pequena); overflow-wrap: anywhere;
+}
+.site .balao { margin-top: 0; }
+.balao.enviado { align-self: flex-end; background: var(--cor-info-fundo); }
+.video-balao { padding: var(--espaco-1); }
+.video-balao p { margin: var(--espaco-2) var(--espaco-2) var(--espaco-1); }
+.tela-video {
+  display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9;
+  background: var(--cor-veu); color: var(--cor-sobre-veu); border-radius: var(--canto);
+}
+
+/* perguntas frequentes */
+.perguntas { border-top: var(--borda-fina) solid var(--cor-borda); }
+.perguntas details { border-bottom: var(--borda-fina) solid var(--cor-borda); }
+.perguntas summary {
+  display: flex; align-items: center; min-height: var(--alvo-minimo); padding: var(--espaco-2) 0;
+  font-weight: var(--peso-forte); cursor: pointer;
+}
+.perguntas details p { margin-top: 0; margin-bottom: var(--espaco-3); }
