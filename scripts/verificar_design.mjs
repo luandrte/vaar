@@ -168,6 +168,8 @@ for (const tema of TEMAS) {
       const ehTela = true;
       await aba.goto(pathToFileURL(pagina).href);
       await aba.evaluate(() => document.fonts.ready);
+      // abre as perguntas frequentes (<details>) para conferir também o texto que fica fechado
+      await aba.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
       const achados = await aba.evaluate(conferirNaTela, { ...LIMITES, paginaEhTela: ehTela });
       for (const [regra, detalhe] of achados) anotar(regra, `${relative(RAIZ, pagina)} (${tema === 'light' ? 'claro' : 'escuro'}, ${largura} px)`, detalhe);
       if (largura === 390 && tema === 'light') conferirPalavras(await aba.evaluate(() => document.body.innerText), relative(RAIZ, pagina));
