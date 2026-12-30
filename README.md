@@ -20,6 +20,7 @@ O site está em <https://luandrte.github.io/vaar/>. São páginas simples (HTML 
 | [`proposta/`](proposta/index.html) | Proposta do piloto para quem administra arenas: uma folha A4, para imprimir ou salvar em PDF. **Sem link no menu** e fora dos buscadores, mas pública para quem tem o endereço | `/vaar/proposta/` |
 | `assets/` | Cores, fontes e peças do sistema de design (cópia de `docs/design/sistema/` do `vaar-sistema`) e o `site.css` | — |
 | [`scripts/verificar_design.mjs`](scripts/verificar_design.mjs) | O verificador de design, que roda em todo PR | — |
+| [`scripts/verificar_datas.mjs`](scripts/verificar_datas.mjs) | Reprova o PR que muda o texto do aviso ou da política sem mudar a data da página | — |
 | [`docs/palavras-proibidas.md`](docs/palavras-proibidas.md) | As palavras que o site não usa (cópia do `voz.md`) | — |
 | [`docs/hospedagem.md`](docs/hospedagem.md) | Onde o site fica no ar (DEC-006) | — |
 | [`CLAUDE.md`](CLAUDE.md) | As regras de como trabalhamos neste repositório | — |
@@ -34,6 +35,12 @@ O site está em <https://luandrte.github.io/vaar/>. São páginas simples (HTML 
 
 ```bash
 node scripts/verificar_design.mjs
+```
+
+**Como conferir as datas do aviso e da política:**
+
+```bash
+node scripts/verificar_datas.mjs
 ```
 
 ## Como uma mudança entra

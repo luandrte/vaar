@@ -30,6 +30,14 @@
   Um PR aqui que aplica uma decisão faz par com o PR do `vaar-sistema` que a registra.
 - Cada fase tem uma Issue de índice ("Fase N — índice") no `vaar-sistema`.
 
+## Aviso de gravação e política de privacidade
+
+- Mudou o texto de `/aviso/` ou de `/privacidade/`? A data "Rascunho de DD/MM/AAAA" **daquela página** muda no mesmo PR.
+  O `scripts/verificar_datas.mjs` confere isso em todo PR e reprova se a data ficar igual.
+- **A data do aviso e a versão do aceite no workflow 30 andam sempre juntas** (DEC-047): "Rascunho de 30/12/2026" no aviso é
+  `rascunho-2026-12-30` no workflow 30 do `vaar-sistema`. Por isso, mudar o aviso é sempre um **par de PRs**, e o Merge deste
+  repositório vem primeiro. O verificador não enxerga o `vaar-sistema`: esta parte se confere à mão.
+
 ## Diagramas
 
 - Em **Mermaid**, dentro do Markdown, testados com `mmdc` antes do PR.
