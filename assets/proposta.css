@@ -16,8 +16,8 @@
 @page { size: A4; margin: 0; }
 @media print {
   body { background: var(--cor-superficie); }
-  .pagina.site.proposta { max-width: none; padding: var(--espaco-5) var(--espaco-6); font-size: var(--letra-pequena); }
-  .proposta .titulo-secao, .proposta .cartao { margin-top: var(--espaco-4); }
+  .pagina.site.proposta { max-width: none; padding: var(--espaco-4) var(--espaco-6); font-size: var(--letra-pequena); }
+  .proposta .titulo-secao, .proposta .cartao { margin-top: var(--espaco-3); }
   .site.proposta p, .site.proposta .texto, .site.proposta .passos { margin-top: var(--espaco-2); }
   .proposta .ligacao { min-height: 0; }
   .proposta .cartao { break-inside: avoid; }
