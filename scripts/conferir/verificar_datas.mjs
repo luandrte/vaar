@@ -1,7 +1,7 @@
 // Em linguagem simples: confere se a data do aviso e a da política mudaram junto com o texto.
 // Compara cada página com a que está na main. Se o texto mudou e a data "Rascunho de DD/MM/AAAA" não ficou mais nova,
 // dá erro. Mudança só no visual (HTML, menu, rodapé) não conta: só vale o texto que a pessoa lê dentro de <main>.
-// Uso, na pasta do repositório:  node scripts/verificar_datas.mjs [base]     (base: o padrão é origin/main)
+// Uso, na pasta do repositório:  node scripts/conferir/verificar_datas.mjs [base]     (base: o padrão é origin/main)
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 

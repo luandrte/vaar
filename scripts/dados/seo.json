@@ -1,0 +1,38 @@
+{
+  "aviso/index.html": {
+    "titulo": "Aviso de gravação — VAAR",
+    "descricao": "Esta quadra é gravada pelo VAAR. O que é gravado, por quanto tempo, para quê e como pedir para sair.",
+    "h1": "Quadra gravada",
+    "buscadores": "dentro"
+  },
+  "exclusao/index.html": {
+    "titulo": "Apagar seus dados — VAAR",
+    "descricao": "Como apagar sua conta e seus dados do VAAR: mande EXCLUIR no WhatsApp ou peça por e-mail.",
+    "h1": "Apagar seus dados",
+    "buscadores": "dentro"
+  },
+  "index.html": {
+    "titulo": "O VAR da sua quadra — VAAR",
+    "descricao": "O VAAR grava a quadra sem parar. Alguém aperta o botão e o lance chega no WhatsApp de quem está no jogo. Piloto gratuito por 30 dias para as primeiras arenas.",
+    "h1": "O VAR da sua quadra",
+    "buscadores": "dentro"
+  },
+  "jogar/index.html": {
+    "titulo": "Para quem joga — VAAR",
+    "descricao": "Como receber seus lances no WhatsApp: QR da quadra, data de nascimento, botão, VÍDEO e EXCLUIR.",
+    "h1": "Bora jogar",
+    "buscadores": "dentro"
+  },
+  "privacidade/index.html": {
+    "titulo": "Política de privacidade — VAAR",
+    "descricao": "Que dados o VAAR guarda, por quanto tempo, com quem compartilha e como exercer seus direitos.",
+    "h1": "Privacidade",
+    "buscadores": "dentro"
+  },
+  "proposta/index.html": {
+    "titulo": "Proposta do piloto — VAAR",
+    "descricao": "O que é o VAAR, o que a arena ganha e como funciona o piloto gratuito de 30 dias.",
+    "h1": "O VAR da sua quadra",
+    "buscadores": "fora"
+  }
+}

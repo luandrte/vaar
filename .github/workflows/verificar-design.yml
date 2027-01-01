@@ -1,12 +1,22 @@
 # Em linguagem simples: em todo pull request, o GitHub roda o verificador do site
-# (scripts/verificar_design.mjs). Se ele achar um problema, o PR fica com um "x" vermelho e não deve entrar.
+# (scripts/conferir/verificar_design.mjs). Se ele achar um problema, o PR fica com um "x" vermelho e não deve entrar.
 name: Verificar design
 
 on:
   pull_request:
+    paths:   # abre um navegador: só quando muda o que ele confere
+      - '**.html'
+      - 'assets/**'
+      - 'docs/palavras-proibidas.md'
+      - 'scripts/conferir/verificar_design.mjs'
+      - '.github/workflows/verificar-design.yml'
 
 permissions:
   contents: read
+
+concurrency:   # push novo no mesmo PR cancela a execução anterior
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verificar:
@@ -25,4 +35,4 @@ jobs:
       - name: Instalar o navegador Chromium
         run: npx playwright install --with-deps chromium
       - name: Rodar o verificador
-        run: node scripts/verificar_design.mjs
+        run: node scripts/conferir/verificar_design.mjs
