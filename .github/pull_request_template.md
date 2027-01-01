@@ -19,6 +19,14 @@
 <!-- Cada fonte com link e data de acesso. Marque as afirmações como
      [confirmado], [secundário] ou [não confirmado]. Escreva "não se aplica" se for o caso. -->
 
+## O que o dono faz à mão
+
+<!-- Só o obrigatório, passo a passo. Escreva "nada" se for o caso. -->
+
+## Pendências
+
+<!-- Só o que importa: defeito, cliente, dinheiro, segurança, dado de terceiro, lei ou decisão do dono. Ou "nenhuma". -->
+
 ## Questões abertas
 
 <!-- As Q-NNN que este PR levanta, cada uma com a sugestão. Escreva "nenhuma" se for o caso. -->

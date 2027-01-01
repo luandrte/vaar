@@ -12,7 +12,7 @@
 //   8. emoji;
 //   9. palavra proibida no texto que o público lê (lista em docs/palavras-proibidas.md).
 //
-// Como rodar (na pasta do repositório):   node scripts/verificar_design.mjs
+// Como rodar (na pasta do repositório):   node scripts/conferir/verificar_design.mjs
 // Precisa do Playwright com Chromium. Roda sozinho em todo PR (.github/workflows/verificar-design.yml).
 import { createRequire } from 'node:module';
 import { readFileSync, readdirSync, statSync, mkdirSync, existsSync } from 'node:fs';
@@ -22,7 +22,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
-const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ARQUIVO_TOKENS = join(RAIZ, 'assets', 'tokens.css');
 const FORA = new Set(['.git', '.github', 'node_modules', 'scripts', 'docs']);
 const LARGURAS = [390, 820, 1024];

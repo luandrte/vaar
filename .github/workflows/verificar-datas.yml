@@ -1,5 +1,5 @@
 # Em linguagem simples: em todo pull request, o GitHub confere se a data do aviso e a da política mudaram junto com o
-# texto (scripts/verificar_datas.mjs). Se o texto mudou e a data não, o PR fica com um "x" vermelho e não deve entrar.
+# texto (scripts/conferir/verificar_datas.mjs). Se o texto mudou e a data não, o PR fica com um "x" vermelho e não deve entrar.
 name: Verificar datas
 
 on:
@@ -7,6 +7,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:   # push novo no mesmo PR cancela a execução anterior
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verificar:
@@ -21,4 +25,4 @@ jobs:
       - name: Conferir as datas
         env:
           BASE: origin/${{ github.base_ref }}
-        run: node scripts/verificar_datas.mjs "$BASE"
+        run: node scripts/conferir/verificar_datas.mjs "$BASE"

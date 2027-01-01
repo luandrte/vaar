@@ -3,7 +3,7 @@
 **VAAR — o VAR da sua quadra.** Repositório **público** com o site público do VAAR.
 
 > **Em linguagem simples:** o VAAR grava as quadras esportivas sem parar. Depois de uma jogada bonita,
-> alguém aperta um botão e recebe o clipe do lance pelo WhatsApp. Este repositório vai guardar
+> alguém aperta um botão e recebe o clipe do lance pelo WhatsApp. Este repositório guarda
 > **apenas o site que qualquer pessoa pode ver**. Tudo o que é interno fica num repositório privado.
 
 ## O que tem aqui
@@ -19,8 +19,11 @@ O site está em <https://luandrte.github.io/vaar/>. São páginas simples (HTML 
 | [`exclusao/`](exclusao/index.html) | Como apagar os dados; é o outro endereço que vai na Meta | `/vaar/exclusao/` |
 | [`proposta/`](proposta/index.html) | Proposta do piloto para quem administra arenas: uma folha A4, para imprimir ou salvar em PDF. **Sem link no menu** e fora dos buscadores, mas pública para quem tem o endereço | `/vaar/proposta/` |
 | `assets/` | Cores, fontes e peças do sistema de design (cópia de `docs/design/sistema/` do `vaar-sistema`) e o `site.css` | — |
-| [`scripts/verificar_design.mjs`](scripts/verificar_design.mjs) | O verificador de design, que roda em todo PR | — |
-| [`scripts/verificar_datas.mjs`](scripts/verificar_datas.mjs) | Reprova o PR que muda o texto do aviso ou da política sem mudar a data da página | — |
+| [`scripts/conferir/verificar_site.mjs`](scripts/conferir/verificar_site.mjs) | Links, arquivos e sitemap; roda em todo PR | — |
+| [`scripts/conferir/seo.mjs`](scripts/conferir/seo.mjs) | Título e descrição das páginas contra a referência de `scripts/dados/seo.json`; roda em todo PR | — |
+| [`scripts/conferir/verificar_datas.mjs`](scripts/conferir/verificar_datas.mjs) | Reprova o PR que muda o texto do aviso ou da política sem mudar a data da página; roda em todo PR | — |
+| [`scripts/conferir/verificar_design.mjs`](scripts/conferir/verificar_design.mjs) | O verificador de design; roda no PR que mexe nas páginas ou no `assets/` | — |
+| [`sitemap.xml`](sitemap.xml) | A lista das páginas para os buscadores (sem a proposta) | `/vaar/sitemap.xml` |
 | [`docs/palavras-proibidas.md`](docs/palavras-proibidas.md) | As palavras que o site não usa (cópia do `voz.md`) | — |
 | [`docs/hospedagem.md`](docs/hospedagem.md) | Onde o site fica no ar (DEC-006) | — |
 | [`CLAUDE.md`](CLAUDE.md) | As regras de como trabalhamos neste repositório | — |
@@ -31,19 +34,23 @@ O site está em <https://luandrte.github.io/vaar/>. São páginas simples (HTML 
 **Vídeo de demonstração:** o lugar já está no `index.html` (procure "VÍDEO DE DEMONSTRAÇÃO"). Ponha o arquivo em
 `assets/demo.mp4` e troque a frase "em breve" pela linha indicada.
 
-**Como conferir o design:**
+## Como testar
 
 ```bash
-node scripts/verificar_design.mjs
+node scripts/conferir/verificar_site.mjs
+node scripts/conferir/seo.mjs
+node scripts/conferir/verificar_datas.mjs
+node scripts/conferir/verificar_design.mjs   # precisa do Playwright com o Chromium
 ```
 
-**Como conferir as datas do aviso e da política:**
+Mudou de propósito o título ou a descrição de uma página? Rode `node scripts/conferir/seo.mjs --gravar` no mesmo PR.
 
-```bash
-node scripts/verificar_datas.mjs
-```
+## Como uma mudança entra, vai ao ar e volta
 
-## Como uma mudança entra
+Toda mudança chega como um **pull request (PR)** em português. Um revisor de outra sessão confere, e o orquestrador faz o Merge com
+os testes verdes. Ninguém grava direto na `main`. Com o Merge, o GitHub Pages publica sozinho em poucos minutos. Para desfazer, abre-se
+um PR que reverte o anterior (botão **Revert** na página dele).
 
-Toda mudança chega como um **pull request (PR)** em português. Um revisor confere e o dono faz o Merge.
-Ninguém grava direto na `main`.
+## Achou uma falha de segurança?
+
+Veja o [`SECURITY.md`](SECURITY.md). Não abra uma Issue.

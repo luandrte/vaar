@@ -1,6 +1,6 @@
 # Palavras proibidas no site
 
-> **Em linguagem simples:** o verificador do site (`scripts/verificar_design.mjs`) bloqueia o PR se alguma destas
+> **Em linguagem simples:** o verificador do site (`scripts/conferir/verificar_design.mjs`) bloqueia o PR se alguma destas
 > palavras aparecer no texto que o público lê. A lista é uma **cópia** da seção 2 do `docs/design/voz.md` do
 > repositório privado `vaar-sistema`: quando uma mudar, a outra muda no mesmo par de PRs.
 

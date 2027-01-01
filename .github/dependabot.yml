@@ -1,0 +1,13 @@
+# O Dependabot só manda atualização de segurança, todas juntas num PR.
+# "open-pull-requests-limit: 0" desliga as atualizações comuns; as de segurança continuam.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+    groups:
+      seguranca:
+        applies-to: security-updates
+        patterns: ["*"]

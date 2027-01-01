@@ -1,0 +1,26 @@
+# Em linguagem simples: em todo pull request, confere se nenhum link do site quebrou, se o sitemap tem todas as páginas e se o
+# título e a descrição que os buscadores leem não mudaram sem querer.
+name: Verificar site
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:   # push novo no mesmo PR cancela a execução anterior
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Verificar links, sitemap e SEO
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+      - name: Conferir os links e o sitemap
+        run: node scripts/conferir/verificar_site.mjs
+      - name: Conferir o título e a descrição das páginas
+        run: node scripts/conferir/seo.mjs
