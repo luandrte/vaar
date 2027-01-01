@@ -24,6 +24,7 @@ O site está em <https://luandrte.github.io/vaar/>. São páginas simples (HTML 
 | [`scripts/conferir/verificar_datas.mjs`](scripts/conferir/verificar_datas.mjs) | Reprova o PR que muda o texto do aviso ou da política sem mudar a data da página; roda em todo PR | — |
 | [`scripts/conferir/verificar_design.mjs`](scripts/conferir/verificar_design.mjs) | O verificador de design; roda no PR que mexe nas páginas ou no `assets/` | — |
 | [`sitemap.xml`](sitemap.xml) | A lista das páginas para os buscadores (sem a proposta) | `/vaar/sitemap.xml` |
+| `.github/` | As conferências automáticas de todo PR (`verificar-site`, `verificar-datas` e `verificar-design`), o modelo de PR e o Dependabot, só para segurança | — |
 | [`docs/palavras-proibidas.md`](docs/palavras-proibidas.md) | As palavras que o site não usa (cópia do `voz.md`) | — |
 | [`docs/hospedagem.md`](docs/hospedagem.md) | Onde o site fica no ar (DEC-006) | — |
 | [`CLAUDE.md`](CLAUDE.md) | As regras de como trabalhamos neste repositório | — |

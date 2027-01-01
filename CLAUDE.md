@@ -51,6 +51,7 @@ Este repositório segue o documento **Padrões da operação** (Google Docs do d
 
 ## Decisões e questões
 
+- **O `docs/decisoes.md` de que o bloco fala é o do `vaar-sistema`.** Neste repositório, que é público, não se cria esse arquivo.
 - As decisões (`DEC-NNN`) e as questões (`Q-NNN`) do projeto ficam **no `vaar-sistema`**
   (`docs/decisoes.md` e `docs/questoes-abertas.md`), mesmo quando o assunto é o site.
   Um PR aqui que aplica uma decisão faz par com o PR do `vaar-sistema` que a registra.
